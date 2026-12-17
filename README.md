@@ -328,8 +328,6 @@ The project uses `random_state=42` throughout for reproducibility.
 
 </div>
 
----
-
 <div align="center">
 
 ### ✈️ Turning Customer Data into Smarter Decisions
