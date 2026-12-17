@@ -1,143 +1,341 @@
-# 🎯 Task 2: Predicting Customer Bookings
 
-**British Airways Data Science Virtual Experience (Forage)**
+<div align="center">
 
-A machine learning model that predicts whether a customer will complete a flight booking, and shows which factors drive that decision.
+<!-- Animated Project Header -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:075985,100:06B6D4&height=220&section=header&text=BRITISH%20AIRWAYS&fontSize=42&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=CUSTOMER%20BOOKING%20PREDICTION&descSize=18&descAlignY=58"/>
 
----
+<br/>
 
-## 📌 Project Overview
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=700&lines=Predicting+Customer+Booking+Behaviour;Machine+Learning+%7C+Random+Forest;Turning+Customer+Data+into+Insights;British+Airways+Data+Science+Experience"/>
 
-British Airways wants to understand what makes a customer complete a booking. This project:
+<br/>
 
-1. explores and prepares a customer booking dataset,
-2. engineers new features,
-3. trains a **RandomForest** classifier,
-4. evaluates it with **5-fold cross-validation** and a hold-out test set, and
-5. summarises the findings on a **single slide** for a manager.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
----
+<br/>
 
-## 📊 Dataset
+**British Airways Data Science Virtual Experience — Forage**
 
-| Item | Detail |
-|---|---|
-| File | `customer_booking.csv` |
-| Rows | 50,000 customer booking attempts |
-| Columns | 14 |
-| Target | `booking_complete` (1 = booked, 0 = did not book) |
-| Class balance | About 15% booked, 85% did not (**imbalanced**) |
-| Missing values | None |
+*Predicting whether customers will complete their flight bookings.*
 
-**Main columns:** `num_passengers`, `sales_channel`, `trip_type`, `purchase_lead`, `length_of_stay`, `flight_hour`, `flight_day`, `route`, `booking_origin`, `wants_extra_baggage`, `wants_preferred_seat`, `wants_in_flight_meals`, `flight_duration`.
+</div>
 
 ---
 
-## 🧹 Data Preparation
+## ✈️ Project Overview
 
-- Converted `flight_day` (Mon to Sun) to numbers 1 to 7.
-- Grouped the rare values of `route` (799 values) and `booking_origin` (104 values): kept the **top 10** and labelled the rest "Other".
-- One-hot encoded `sales_channel`, `trip_type`, `booking_origin` and `route`, giving **41 features** in total.
+Can we predict whether a customer will complete a flight booking?
 
-### ✨ Engineered features
+This project explores customer booking behaviour using machine learning to identify patterns, predict booking completion, and understand the factors influencing customer decisions.
 
-| Feature | Meaning |
-|---|---|
-| `total_extras` | Baggage + preferred seat + meals (0 to 3) |
-| `lead_per_pax` | Purchase lead time ÷ number of passengers |
-| `stay_x_pax` | Length of stay × number of passengers |
-| `is_weekend` | 1 if the flight is on Saturday or Sunday |
-| `is_night_flight` | 1 if the flight departs between 22:00 and 05:59 |
+Developed as part of the **British Airways Data Science Virtual Experience on Forage**, this project follows a complete machine learning workflow, from exploratory data analysis to model evaluation and business recommendations.
 
 ---
 
-## 🤖 Model
+## 📊 Project Dashboard
 
-- **Algorithm:** `RandomForestClassifier` (300 trees, `min_samples_leaf=5`)
-- **Imbalance handling:** `class_weight="balanced_subsample"`
-- **Split:** 80% train / 20% test, stratified to keep the 15% booking rate
-- **Validation:** 5-fold stratified cross-validation on the training set
+<div align="center">
+
+| Dataset | Model | Validation |
+|:---:|:---:|:---:|
+| 50,000 | Random Forest | 5-Fold CV |
+| Customer Records | Classifier | Stratified |
+
+<br/>
+
+| Test AUC | Test Accuracy | Test Recall |
+|:---:|:---:|:---:|
+| **0.778** | **78.7%** | **53.2%** |
+
+</div>
 
 ---
 
-## 📈 Results
+## 🔄 Machine Learning Workflow
 
-| Metric | 5-fold CV (mean ± std) | Hold-out test |
-|---|---|---|
-| **AUC** | 0.766 ± 0.005 | 0.778 |
+```mermaid
+flowchart TD
+    A(["✈️ Customer Booking Dataset"]) --> B["📥 Data Loading"]
+    B --> C["🔍 Exploratory Data Analysis"]
+    C --> D["🧹 Data Cleaning & Preparation"]
+    D --> E["⚙️ Feature Engineering"]
+    E --> F["🔢 One-Hot Encoding"]
+    F --> G["✂️ Train-Test Split (80:20)"]
+    G --> H["🌲 Random Forest Classifier"]
+    H --> I["🔁 5-Fold Stratified Cross-Validation"]
+    I --> J["📊 Model Evaluation"]
+    J --> K["🔍 Feature Importance Analysis"]
+    K --> L["💡 Business Insights & Recommendations"]
+    L --> M(["🎯 Booking Prediction"])
+
+    style A fill:#075985,color:#fff,stroke:#22d3ee
+    style H fill:#164e63,color:#fff,stroke:#22d3ee
+    style M fill:#0369a1,color:#fff,stroke:#67e8f9
+```
+
+---
+
+## 📂 Dataset Information
+
+| Attribute | Description |
+|:---|:---|
+| Dataset | `customer_booking.csv` |
+| Total Records | 50,000 |
+| Total Columns | 14 |
+| Target Variable | `booking_complete` |
+| Booked Customers | Approximately 15% |
+| Non-Booked Customers | Approximately 85% |
+| Missing Values | None |
+
+### Important Features
+
+`num_passengers` · `sales_channel` · `trip_type` · `purchase_lead` · `length_of_stay` · `flight_hour` · `flight_day` · `route` · `booking_origin` · `wants_extra_baggage` · `wants_preferred_seat` · `wants_in_flight_meals` · `flight_duration`
+
+---
+
+## 🧹 Data Preparation & Feature Engineering
+
+### Data Preparation
+
+- Converted flight days from Monday–Sunday into numerical values (1–7).
+- Grouped rare route values and booking origins into an `Other` category.
+- Retained the top 10 routes and top 10 booking origins.
+- Applied one-hot encoding to categorical features.
+- Generated a final dataset containing 41 features.
+
+### Engineered Features
+
+| Feature | Description |
+|:---|:---|
+| `total_extras` | Total selected extras (0–3) |
+| `lead_per_pax` | Purchase lead ÷ passengers |
+| `stay_x_pax` | Length of stay × passengers |
+| `is_weekend` | Identifies Saturday and Sunday flights |
+| `is_night_flight` | Identifies flights between 22:00 and 05:59 |
+
+---
+
+## 🤖 Machine Learning Model
+
+**Algorithm:** RandomForestClassifier
+
+| Parameter | Configuration |
+|:---|:---|
+| Algorithm | Random Forest |
+| Number of Trees | 300 |
+| Minimum Samples per Leaf | 5 |
+| Class Weight | `balanced_subsample` |
+| Training Data | 80% |
+| Testing Data | 20% |
+| Validation | 5-Fold Stratified CV |
+| Random State | 42 |
+
+Class imbalance was handled using `class_weight="balanced_subsample"`.
+
+---
+
+## 📈 Model Performance
+
+### Cross-Validation vs Test Results
+
+| Metric | 5-Fold CV | Test Set |
+|:---|:---:|:---:|
+| **AUC** | 0.766 ± 0.005 | **0.778** |
 | Accuracy | 0.783 ± 0.004 | 0.787 |
 | Precision | 0.344 ± 0.009 | 0.358 |
 | Recall | 0.497 ± 0.013 | 0.532 |
-| F1 | 0.407 ± 0.010 | 0.428 |
+| F1-Score | 0.407 ± 0.010 | 0.428 |
 
-**Reading the results:**
-- CV and test scores are very close, so the model is **not overfitting**.
-- The model has **moderate predictive power**. It catches about half of the real bookers, and about a third of the customers it flags go on to book.
-- Accuracy alone would mislead: always predicting "no booking" already scores about 85%. That is why AUC, precision and recall are reported.
+### Performance Visualization
 
----
+```mermaid
+xychart-beta
+    title "Model Performance on Test Data"
+    x-axis ["AUC", "Accuracy", "Precision", "Recall", "F1"]
+    y-axis "Score" 0 --> 1
+    bar [0.778, 0.787, 0.358, 0.532, 0.428]
+```
 
-## 🔍 What Drives Bookings?
+### What Do These Results Mean?
 
-![Feature importance](feature_importance.png)
+- **AUC 0.778:** The model demonstrates moderate ability to distinguish between booking and non-booking customers.
+- **Recall 53.2%:** The model identifies approximately half of the customers who actually complete bookings.
+- **Precision 35.8%:** Approximately one in three customers predicted to book actually completes a booking.
+- **Validation consistency:** Cross-validation and test results are close, suggesting stable performance on these evaluation splits.
 
-**Top drivers:** booking origin (Australia, Malaysia), purchase lead time, length of stay, flight hour and flight duration. Engineered features such as lead time per passenger and stay × passengers also rank highly.
-
-### 💡 Key insights
-
-- 🌏 **Market matters most:** about 34% of Malaysia-origin customers book, versus about 5% from Australia.
-- 🗓️ **Trip planning:** 3 to 7 day stays convert at about 19%, versus about 10% for 14 to 30 day stays.
-- 🧳 **Extras signal intent:** about 19% book when all three extras are chosen, versus about 11% with none.
-
-> ⚠️ Feature importance shows **association, not cause**.
-
-### ✅ Recommendation
-
-Target high-converting markets and promote extras early in the booking journey.
+> ⚠️ Accuracy alone is misleading because the dataset is imbalanced. Predicting no booking for everyone would already achieve approximately 85% accuracy.
 
 ---
 
-## 📁 Files
+## 🔍 Feature Importance Analysis
 
-| File | Description |
-|---|---|
-| `Booking_Model.ipynb` | Full analysis: exploration, preparation, model, evaluation |
-| `customer_booking.csv` | Source dataset (Forage) |
-| `feature_importance.csv` | Importance score for every feature |
-| `feature_importance.png` | Feature importance chart |
-| `Booking_Summary_Slide.pptx` | One-slide summary for the manager |
+Understanding which factors influence customer booking predictions is essential for business decision-making.
+
+<div align="center">
+
+### Feature Importance Visualization
+
+<a href="https://github.com/jahangir-zahid/British-Airways-Task2/blob/main/feature_importance.png">
+<img src="https://github.com/jahangir-zahid/British-Airways-Task2/raw/main/feature_importance.png" width="90%" alt="British Airways Feature Importance Chart"/>
+</a>
+
+<sub>Click the chart to view the original image.</sub>
+
+</div>
+
+### Top Predictive Factors
+
+- 🌏 Booking origin
+- 🗓️ Purchase lead time
+- 🏨 Length of stay
+- 🕒 Flight departure hour
+- ✈️ Flight duration
+- 👥 Lead time per passenger
+- 📊 Stay duration × passengers
 
 ---
 
-## ▶️ How to Run
+## 💡 Business Insights
+
+### 1. Geographic Market Differences
+
+- Malaysia-origin customers: approximately 34% booking completion.
+- Australia-origin customers: approximately 5% booking completion.
+
+### 2. Trip Duration
+
+- 3–7 day stays: approximately 19% booking completion.
+- 14–30 day stays: approximately 10% booking completion.
+
+### 3. Additional Services
+
+- Customers selecting all three extras: approximately 19% booking completion.
+- Customers selecting no extras: approximately 11% booking completion.
+
+> **Important:** Feature importance and observed conversion differences indicate associations, not causal relationships.
+
+---
+
+## 🎯 Business Recommendation
+
+Based on the analysis:
+
+1. Focus marketing strategies on higher-converting customer markets.
+2. Improve engagement during the booking journey.
+3. Promote additional services at relevant booking stages.
+4. Use predictive insights to identify potential booking customers.
+
+---
+
+## 📁 Repository Structure
+
+```text
+British-Airways-Task2/
+│
+├── 📓 Booking_Model.ipynb
+│
+├── 📊 customer_booking.csv
+│
+├── 📈 feature_importance.csv
+│
+├── 🖼️ feature_importance.png
+│
+├── 📑 Booking_Summary_Slide.pptx
+│
+└── 📄 README.md
+```
+
+---
+
+## ▶️ How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/jahangir-zahid/British-Airways-Task2.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd British-Airways-Task2
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install pandas numpy matplotlib scikit-learn
 ```
 
-1. Place `customer_booking.csv` in the same folder as the notebook.
-2. Open `Booking_Model.ipynb` in VS Code or Jupyter.
-3. Choose a Python kernel and select **Run All**.
+### 4. Run the Notebook
 
-Results are reproducible because `random_state=42` is set throughout.
+1. Open `Booking_Model.ipynb` in VS Code or Jupyter Notebook.
+2. Select your Python kernel.
+3. Ensure `customer_booking.csv` is in the same directory.
+4. Select **Run All**.
 
----
-
-## 🔮 Possible Improvements
-
-- Try gradient boosting (for example XGBoost or LightGBM) and compare against the RandomForest.
-- Tune hyperparameters with a grid or randomised search.
-- Adjust the decision threshold to trade precision against recall, depending on the business goal.
-- Add SHAP values for a clearer view of how each variable pushes predictions up or down.
+The project uses `random_state=42` throughout for reproducibility.
 
 ---
 
-## 🛠️ Tools
+## 🔮 Future Improvements
 
-Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter, VS Code, PowerPoint.
+- Experiment with XGBoost and LightGBM.
+- Perform hyperparameter optimization.
+- Optimize classification thresholds.
+- Implement SHAP for model explainability.
+- Explore additional customer segmentation strategies.
 
 ---
 
-## 👤 Author
+## 🛠️ Technologies & Tools
 
-*Jahangir Ali*, Data Science Virtual Experience, British Airways (Forage)
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,sklearn,vscode,github" />
+
+<br/><br/>
+
+![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?style=flat-square&logo=pandas)
+![NumPy](https://img.shields.io/badge/NumPy-Numerical_Computing-013243?style=flat-square&logo=numpy)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=flat-square)
+![PowerPoint](https://img.shields.io/badge/PowerPoint-Presentation-B7472A?style=flat-square&logo=microsoftpowerpoint)
+
+</div>
+
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/DEVELOPED%20BY-JAHANGIR%20ALI-22D3EE?style=for-the-badge&labelColor=020617"/>
+
+### Jahangir Ali
+
+**Data Science Enthusiast | Aspiring Machine Learning Engineer**
+
+*Turning data into insights and insights into intelligent solutions.*
+
+<br/>
+
+<a href="https://github.com/jahangir-zahid">
+<img src="https://img.shields.io/badge/GitHub-Visit%20Profile-181717?style=for-the-badge&logo=github"/>
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+### ✈️ Turning Customer Data into Smarter Decisions
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=500&lines=Explore.+Predict.+Understand.;Machine+Learning+in+Action.;Built+with+Python+%26+Curiosity."/>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:075985,100:020617&height=110&section=footer"/>
+
+</div>
