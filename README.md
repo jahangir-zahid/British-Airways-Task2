@@ -22,8 +22,6 @@
 
 </div>
 
----
-
 ## ✈️ Project Overview
 
 Can we predict whether a customer will complete a flight booking?
