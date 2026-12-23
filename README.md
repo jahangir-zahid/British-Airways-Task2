@@ -1,6 +1,5 @@
 <div align="center">
 
-<!-- Animated Project Header -->
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:075985,100:06B6D4&height=220&section=header&text=BRITISH%20AIRWAYS&fontSize=42&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=CUSTOMER%20BOOKING%20PREDICTION&descSize=18&descAlignY=58"/>
 
 <br/>
