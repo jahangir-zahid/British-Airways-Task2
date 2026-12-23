@@ -4,7 +4,8 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=700&lines=Predicting+Customer+Booking+Behaviour;Machine+Learning+%7C+Random+Forest;Turning+Customer+Data+into+Insights;British+Airways+Data+Science+Experience"/>
+<img src="https://readme-typing-svg.demolab.com?
+font=Fira+Code&weight=500&size=19&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=700&lines=Predicting+Customer+Booking+Behaviour;Machine+Learning+%7C+Random+Forest;Turning+Customer+Data+into+Insights;British+Airways+Data+Science+Experience"/>
 
 <br/>
 
